@@ -1,0 +1,19 @@
+# Python cache and virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Local datasets / generated artifacts (uncomment if you prefer not to version them)
+# data.csv
+# cleaned_data.csv
+# labeled_data.csv
+# *.joblib
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/

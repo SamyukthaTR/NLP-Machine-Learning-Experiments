@@ -1,0 +1,17 @@
+# Experiment 1: Web scraping, text preprocessing, and EDA
+requests
+beautifulsoup4
+pandas
+nltk
+matplotlib
+seaborn
+wordcloud
+
+# Experiment 2: TF-IDF and supervised classification
+numpy
+scikit-learn
+joblib
+
+# Notebook environment
+jupyter
+ipykernel
