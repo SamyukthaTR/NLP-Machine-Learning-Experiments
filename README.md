@@ -24,7 +24,7 @@ A web scraping workflow to collect and prepare text data for sentiment analysis.
 - Extracting relevant information
 - Preparing data for sentiment classification
 
-**Notebook:** `01_web_scraping_sentiment_dataset.ipynb`
+**Notebook:** `02_web_scraping_sentiment_dataset.ipynb`
 
 ### 3. Machine Learning for Sentiment Classification
 
@@ -35,7 +35,7 @@ An ML-based text classification workflow for sentiment analysis.
 - Machine learning-based classification
 - Model evaluation
 
-**Notebook:** `02_ml_sentiment_classification.ipynb`
+**Notebook:** `03_ml_sentiment_classification.ipynb`
 
 ### 4. SMS Spam Detection
 
@@ -55,10 +55,11 @@ A text classification project to distinguish spam messages from legitimate SMS m
 - **Programming:** Python
 - **Development:** Jupyter Notebook
 - **NLP:** NLTK, spaCy
-- **Data Processing:** Pandas
+- **Data Processing:** NumPy, Pandas
 - **Machine Learning:** Scikit-learn
-- **Data Collection:** Web Scraping
+- **Web Scraping:** Requests, BeautifulSoup, lxml
 - **Feature Extraction:** Bag of Words, TF-IDF
+- **Visualization:** Matplotlib, Seaborn
 
 ## Getting Started
 
@@ -87,8 +88,8 @@ Some notebooks may require additional dataset downloads or NLP resources. Refer 
 NLP-Machine-Learning-Experiments/
 │
 ├── 01_text_preprocessing_toolkit.ipynb
-├── 01_web_scraping_sentiment_dataset.ipynb
-├── 02_ml_sentiment_classification.ipynb
+├── 02_web_scraping_sentiment_dataset.ipynb
+├── 03_ml_sentiment_classification.ipynb
 ├── 04_sms_spam_detection.ipynb
 │
 ├── requirements.txt
