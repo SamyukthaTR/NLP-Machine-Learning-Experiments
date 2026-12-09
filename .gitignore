@@ -1,19 +1,42 @@
-# Python cache and virtual environments
+# Python cache files
 __pycache__/
 *.py[cod]
-.venv/
-venv/
+*$py.class
 
-# Jupyter checkpoints
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Jupyter Notebook checkpoints
 .ipynb_checkpoints/
 
-# Local datasets / generated artifacts (uncomment if you prefer not to version them)
-# data.csv
-# cleaned_data.csv
-# labeled_data.csv
-# *.joblib
+# Environment variables and secrets
+.env
+.env.*
 
-# OS/editor files
+# IDE and editor settings
+.vscode/
+.idea/
+
+# OS-generated files
 .DS_Store
 Thumbs.db
-.vscode/
+desktop.ini
+
+# Logs
+*.log
+
+# Generated datasets and exports
+data/
+*.csv
+*.xlsx
+*.json
+*.jsonl
+
+# Model files
+*.pkl
+*.joblib
+*.h5
+*.pt
+*.pth
