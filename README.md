@@ -1,203 +1,70 @@
-# NLP Sentiment Analysis: Review Scraping and Machine Learning
+# NLP Lab 1 – Text Preprocessing and Word Frequency Analysis
 
-A two-experiment NLP project that collects customer reviews from a public review webpage, prepares a rating-labeled sentiment dataset, explores the text, and trains supervised machine-learning classifiers using TF-IDF features.
+## Objective
+This lab demonstrates fundamental Natural Language Processing (NLP) preprocessing techniques using NLTK and spaCy, followed by word-frequency analysis.
 
-**Author:** Samyuktha T R  
-**Program:** Integrated M.Sc. Data Science, Amrita Vishwa Vidyapeetham, Coimbatore
+## Tasks Covered
+### Task 1: Environment Setup
+- Install Python and the required Python libraries.
+- Download the NLTK tokenization and stopword resources.
+- Install the spaCy English language model (`en_core_web_sm`).
 
-## Project Overview
+### Task 2: Text Preprocessing
+The notebook demonstrates:
+1. Tokenization
+2. Lowercasing
+3. Stopword removal
+4. Punctuation removal
+5. Stemming using NLTK's `PorterStemmer`
+6. Lemmatization using spaCy
 
-This project demonstrates a text analytics workflow from data collection and preprocessing through model training, cross-validation, evaluation, and saving a prediction pipeline.
+### Task 3: Word Frequency Analysis
+- Preprocess a separate sample text.
+- Count the frequency of the remaining words.
+- Display the five most frequent words.
 
-## Experiments
-
-### Experiment 1 — Web Scraping for NLP: Building a Sentiment Analysis Dataset
-
-Notebook: [`01_web_scraping_sentiment_dataset.ipynb`](01_web_scraping_sentiment_dataset.ipynb)
-
-- Retrieves HTML from the SmartCustomer Etsy review page using Requests.
-- Parses webpage content using BeautifulSoup.
-- Extracts review text, rating, and review date across paginated pages.
-- Removes duplicate review records.
-- Cleans text by removing HTML, URLs, punctuation, and unnecessary characters.
-- Tokenizes review text using NLTK.
-- Removes English stopwords while preserving negation words.
-- Assigns sentiment labels based on customer ratings.
-- Performs exploratory analysis using sentiment distributions, frequent-word charts, and word clouds.
-
-**Dataset:** 991 customer reviews collected across 78 pages.
-
-### Sentiment Label Mapping
-
-| Rating | Sentiment | Label |
-|---|---|---:|
-| 4–5 stars | Positive | 1 |
-| 3 stars | Neutral | 0 |
-| 1–2 stars | Negative | -1 |
-
-**Recorded sentiment distribution:**
-
-| Sentiment | Count |
-|---|---:|
-| Negative | 774 |
-| Neutral | 47 |
-| Positive | 170 |
-| Total | 991 |
-
-**Generated files:**
-
-- `data.csv`
-- `cleaned_data.csv`
-- `labeled_data.csv`
-- `sentiment_distribution.png`
-- `top_word_frequencies.png`
-- `wordcloud.png`
-
-### Experiment 2 — Machine Learning for Sentiment Classification
-
-Notebook: [`02_ml_sentiment_classification.ipynb`](02_ml_sentiment_classification.ipynb)
-
-This experiment uses the labeled dataset generated in Experiment 1 to develop a multiclass sentiment classification system.
-
-**Workflow:**
-
-- Loads `labeled_data.csv`.
-- Uses `processed_text` as input and `sentiment` as the target label.
-- Splits the dataset into 75% training and 25% testing data using stratified sampling.
-- Extracts text features using TF-IDF.
-- Uses unigram and bigram representations with up to 10,000 features.
-- Trains and compares eight machine learning classifiers.
-- Performs hyperparameter tuning using stratified cross-validation.
-- Selects the best model based on cross-validation Macro F1-score.
-- Evaluates the selected model using accuracy, macro precision, macro recall, macro F1-score, classification report, and confusion matrix.
-- Saves the trained TF-IDF and classifier pipeline using Joblib.
-- Demonstrates sentiment prediction on a new review.
-
-**Classifiers evaluated:**
-
-1. Multinomial Naive Bayes
-2. Complement Naive Bayes
-3. Logistic Regression
-4. Linear Support Vector Machine (SVM)
-5. Ridge Classifier
-6. SGD Classifier
-7. Random Forest
-8. Extra Trees
-
-## Model Evaluation Results
-
-The recorded experiment selected the **Ridge Classifier** based on its highest cross-validation Macro F1-score.
-
-| Metric | Score |
-|---|---:|
-| Cross-validation Macro F1 | 0.5746 |
-| Test Accuracy | 0.8871 |
-| Test Macro Precision | 0.5779 |
-| Test Macro Recall | 0.5708 |
-| Test Macro F1 | 0.5727 |
-
-The results demonstrate the importance of evaluating multiclass sentiment models using macro-averaged metrics in addition to accuracy.
-
-**Generated files:**
-
-- `model_performance.csv`
-- `model_performance.png`
-- `confusion_matrix.png`
-- `best_sentiment_model.joblib`
-
-## Technologies Used
-
-- Python
-- Pandas
-- NumPy
-- Requests
-- BeautifulSoup
+## Requirements
+- Python 3.7 or later
 - NLTK
-- Matplotlib
-- Seaborn
-- WordCloud
-- Scikit-learn
-- TF-IDF
-- Joblib
-- Jupyter Notebook
+- spaCy
+- pandas
+- spaCy English model: `en_core_web_sm`
 
-## Repository Structure
+Install the Python packages:
 
-```text
-NLP-Sentiment-Analysis/
-│
-├── 01_web_scraping_sentiment_dataset.ipynb
-├── 02_ml_sentiment_classification.ipynb
-├── README.md
-├── requirements.txt
-├── .gitignore
-│
-├── data/
-│   └── README.md
-│
-└── results/
-    └── README.md
+```bash
+python -m pip install -r requirements.txt
+```
+
+Download the required NLTK resources and spaCy model. You can run these commands in VS Code's notebook cells:
+
+```python
+import nltk
+
+nltk.download("punkt")
+nltk.download("punkt_tab")
+nltk.download("stopwords")
+```
+
+```python
+!python -m spacy download en_core_web_sm
 ```
 
 ## How to Run
+1. Clone or download this repository.
+2. Open the project folder in Visual Studio Code.
+3. Install the Python and Jupyter extensions if they are not already installed.
+4. Open `CB.PS.I5DAS23016_Lab1.ipynb`.
+5. Select the Python environment where the requirements are installed.
+6. Run the notebook cells from top to bottom.
 
-**1. Clone the repository**
+## Repository Contents
+- `CB.PS.I5DAS23016_Lab1.ipynb` – Jupyter Notebook containing the lab implementation.
+- `nlp_lab1.py` – Python script exported from the notebook (if included).
+- `requirements.txt` – Python package dependencies.
 
-```bash
-git clone https://github.com/SamyukthaTR/NLP-Sentiment-Analysis-.git
-cd NLP-Sentiment-Analysis-
-```
+## Note
+The text samples are used to demonstrate preprocessing and frequency analysis. Their inclusion does not imply independent verification of any factual claims they may contain.
 
-**2. Create a virtual environment**
-
-```bash
-python -m venv .venv
-```
-
-Activate it on Windows:
-
-```bash
-.venv\Scripts\activate
-```
-
-**3. Install dependencies**
-
-```bash
-pip install -r requirements.txt
-```
-
-**4. Launch Jupyter Notebook**
-
-```bash
-jupyter notebook
-```
-
-**5. Run Experiment 1**
-
-Open `01_web_scraping_sentiment_dataset.ipynb` and execute all cells in order.
-
-This notebook generates the raw, cleaned, and labeled datasets.
-
-**6. Run Experiment 2**
-
-Open `02_ml_sentiment_classification.ipynb` and execute all cells in order.
-
-Ensure `labeled_data.csv` is available in the notebook's working directory.
-
-The second notebook generates model evaluation results, visualizations, and a saved classification pipeline.
-
-## Limitations
-
-- Sentiment labels are inferred from star ratings and may not accurately represent the emotional tone of review text.
-- The dataset is imbalanced, particularly for the neutral sentiment class.
-- The recorded classification report shows that the selected model did not identify the neutral class in the held-out test split.
-- The results reflect the collected dataset and do not establish generalization to other websites, products, or domains.
-- Web scraping and redistribution of third-party review content should comply with the source website's terms and applicable data-use rules.
-
-## Skills Demonstrated
-
-Web Scraping · HTML Parsing · Data Cleaning · NLP Preprocessing · Exploratory Data Analysis · TF-IDF · Machine Learning · Scikit-learn Pipelines · Stratified Cross-Validation · Hyperparameter Tuning · Multiclass Classification · Model Evaluation · Model Serialization
-
----
-
-**Developed as part of NLP experimentation and practical Data Science learning.**
+## Author
+Samyuktha T R
