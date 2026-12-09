@@ -1,70 +1,59 @@
-# NLP Lab 1 – Text Preprocessing and Word Frequency Analysis
+# NLP and Machine Learning Experiments
 
-## Objective
-This lab demonstrates fundamental Natural Language Processing (NLP) preprocessing techniques using NLTK and spaCy, followed by word-frequency analysis.
+A collection of practical projects exploring Natural Language Processing (NLP), text preprocessing, data collection, and machine learning classification using Python.
 
-## Tasks Covered
-### Task 1: Environment Setup
-- Install Python and the required Python libraries.
-- Download the NLTK tokenization and stopword resources.
-- Install the spaCy English language model (`en_core_web_sm`).
+## Projects
 
-### Task 2: Text Preprocessing
-The notebook demonstrates:
-1. Tokenization
-2. Lowercasing
-3. Stopword removal
-4. Punctuation removal
-5. Stemming using NLTK's `PorterStemmer`
-6. Lemmatization using spaCy
+### 1. NLP Text Preprocessing Toolkit
+A practical implementation of fundamental NLP preprocessing techniques using NLTK and spaCy.
 
-### Task 3: Word Frequency Analysis
-- Preprocess a separate sample text.
-- Count the frequency of the remaining words.
-- Display the five most frequent words.
+- Tokenization and lowercasing
+- Stopword and punctuation removal
+- Stemming using Porter Stemmer
+- Lemmatization using spaCy
+- Word frequency analysis
 
-## Requirements
-- Python 3.7 or later
+**Notebook:** `01_text_preprocessing_toolkit.ipynb`
+
+### 2. Web Scraping for Sentiment Analysis Dataset
+A web scraping workflow to collect and prepare text data for sentiment analysis.
+
+**Notebook:** `01_web_scraping_sentiment_dataset.ipynb`
+
+### 3. Machine Learning for Sentiment Classification
+An ML-based text classification workflow for sentiment analysis.
+
+**Notebook:** `02_ml_sentiment_classification.ipynb`
+
+## Technologies
+
+- Python
+- Jupyter Notebook
 - NLTK
 - spaCy
-- pandas
-- spaCy English model: `en_core_web_sm`
+- Pandas
+- Scikit-learn
+- Web Scraping
+- Natural Language Processing
+- Machine Learning
 
-Install the Python packages:
+## Getting Started
+
+Clone the repository:
+
+```bash
+git clone https://github.com/SamyukthaTR/NLP-Machine-Learning-Experiments.git
+cd NLP-Machine-Learning-Experiments
+```
+
+Install the dependencies:
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-Download the required NLTK resources and spaCy model. You can run these commands in VS Code's notebook cells:
-
-```python
-import nltk
-
-nltk.download("punkt")
-nltk.download("punkt_tab")
-nltk.download("stopwords")
-```
-
-```python
-!python -m spacy download en_core_web_sm
-```
-
-## How to Run
-1. Clone or download this repository.
-2. Open the project folder in Visual Studio Code.
-3. Install the Python and Jupyter extensions if they are not already installed.
-4. Open `CB.PS.I5DAS23016_Lab1.ipynb`.
-5. Select the Python environment where the requirements are installed.
-6. Run the notebook cells from top to bottom.
-
-## Repository Contents
-- `CB.PS.I5DAS23016_Lab1.ipynb` – Jupyter Notebook containing the lab implementation.
-- `nlp_lab1.py` – Python script exported from the notebook (if included).
-- `requirements.txt` – Python package dependencies.
-
-## Note
-The text samples are used to demonstrate preprocessing and frequency analysis. Their inclusion does not imply independent verification of any factual claims they may contain.
+Open the notebooks in VS Code or Jupyter Notebook and execute the cells in order.
 
 ## Author
+
 Samyuktha T R
